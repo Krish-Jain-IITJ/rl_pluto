@@ -139,6 +139,9 @@ Result ans Analysis
 
 
 ## Repository Structure
+<img width="1142" height="836" alt="image" src="https://github.com/user-attachments/assets/909388d3-5265-4708-b9ed-64b6b6cfe4e6" />
+project architecture
+
 
 > Update this section to match the actual repository layout.
 
