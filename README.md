@@ -144,6 +144,9 @@ Result ans Analysis
 1 **Value Loss
 <img width="605" height="505" alt="value_loss_obs1" src="https://github.com/user-attachments/assets/11e14efe-7e5d-403f-8dd1-6e9006343bb7" />
 
+2 **Avg reward single obstacle
+<img width="590" height="507" alt="avg_reward_obs1" src="https://github.com/user-attachments/assets/6eb1f591-964c-4f12-8e83-188fb02ade52" />
+
 ```
 .
 .
@@ -177,10 +180,6 @@ Result ans Analysis
 └── README.md
 
 ```
-2 **Avg reward single obstacle
-<img width="590" height="507" alt="avg_reward_obs1" src="https://github.com/user-attachments/assets/6eb1f591-964c-4f12-8e83-188fb02ade52" />
-
-
 
 ## Repository Structure
 <img width="1142" height="836" alt="image" src="https://github.com/user-attachments/assets/909388d3-5265-4708-b9ed-64b6b6cfe4e6" />
