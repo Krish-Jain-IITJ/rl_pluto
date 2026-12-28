@@ -26,6 +26,8 @@ clear-side evidence is available.
 The adapter operates independently of the SAC policy. Physical deployment
 requires validated stopping distances and sensor assumptions.
 
+<img width="352" height="327" alt="image" src="https://github.com/user-attachments/assets/5ca3d881-d3fe-49d0-a4f8-75a67759367f" />
+
 ### Key Results
 
 | Metric | Value |
@@ -79,6 +81,7 @@ Obstacles are modeled as points surrounded by a circular **safety set** `S` of r
 | Learning rate schedule | linear decay, 3×10⁻⁴ → 1×10⁻⁵ over first 80% of training |
 | Target network update | Polyak averaging, τ = 0.005 |
 | Hyperparameter tuning | Optuna, 100-trial multi-objective campaign |
+<img width="411" height="365" alt="image" src="https://github.com/user-attachments/assets/8d3c85b8-6025-40da-9648-782b35a0f19b" />
 
 #### State Space (8-D, continuous)
 
@@ -170,6 +173,7 @@ Result ans Analysis
 ├── S_ICC_Manuscript_V4.pdf
 ├── image.png
 ├── TODO.md
+├── LICENSE
 └── README.md
 
 ```
@@ -197,9 +201,13 @@ project architecture
 
 ---
 
+<img width="408" height="631" alt="image" src="https://github.com/user-attachments/assets/80bbb379-b791-45ac-ab78-f1de8b86d045" />
+
 ## Citation
 
 If you use this work, please cite:
+
+
 
 ```bibtex
 @article{jain2026residual,
