@@ -227,4 +227,4 @@ If you use this work, please cite:
 
 ## License
 
-Specify your license here (e.g., MIT, Apache 2.0).
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
