@@ -12,10 +12,19 @@ Traditional safety controllers such as Control Barrier Functions (CBF) and Barri
 
 This project bridges the two approaches with a **residual reinforcement learning framework**:
 
-- A **nominal BLF/vector-field controller** handles baseline trajectory tracking under obstacle-free conditions.
-- A **SAC-based RL agent** is invoked only when an obstacle enters a predefined trigger zone, contributing a smooth corrective residual to the steering command.
-- A **soft-gating function** blends the two control signals continuously, eliminating abrupt mode switches.
-- The RL agent trains **online**, continuously refining its policy in real time as it interacts with novel obstacle configurations.
+- A nominal BLF controller provides baseline trajectory tracking.
+- A SAC agent produces a residual steering correction.
+- The residual is scaled using the magnitude of the nominal angular velocity.
+- The combined angular velocity is clipped to the configured actuator limit.
+
+## Mobility safety guard
+
+The rule-based adapter guards ground-robot drive actions for forward obstacles
+and bumper contact. It can stop or request a low-speed side bypass when
+clear-side evidence is available.
+
+The adapter operates independently of the SAC policy. Physical deployment
+requires validated stopping distances and sensor assumptions.
 
 ### Key Results
 
@@ -36,7 +45,13 @@ This project bridges the two approaches with a **residual reinforcement learning
 The final angular velocity command applied to the unicycle agent is:
 
 ```
-ω(t) = ω_nom(t) + σ(d_min(t)) · Δω_res(t)
+ω_total = clip(ω_blf + a · (k|ω_blf| + ε), -ω_max, ω_max)
+
+- `ω_blf` — nominal BLF steering command
+- `a` — SAC action in [-1, 1]
+- `k = 1.0` — residual scaling gain
+- `ε = 0.01` — minimum scaling term
+- `ω_max` — angular velocity limit
 ```
 
 - **ω_nom(t)** — nominal steering command from the BLF/guidance vector-field controller, guaranteeing convergence to the desired circular manifold M_d.
@@ -65,26 +80,29 @@ Obstacles are modeled as points surrounded by a circular **safety set** `S` of r
 | Target network update | Polyak averaging, τ = 0.005 |
 | Hyperparameter tuning | Optuna, 100-trial multi-objective campaign |
 
-#### State Space (7-D, continuous)
+#### State Space (8-D, continuous)
 
 ```
-s_k = [e_k, ė_k, cos(α_k), Δx_k, Δy_k, ω_{k-1}, g_k]
+s_k = [e_k, ė_k, cos(α_k), Δx₁, Δy₁, Δx₂, Δy₂, ω_{k-1}]
 ```
 
 - `e_k` — radial tracking error
 - `ė_k` — derivative of tracking error
 - `cos(α_k)` — heading alignment indicator
-- `(Δx_k, Δy_k)` — obstacle position in agent body-frame Cartesian coordinates
-- `ω_{k-1}` — previous control effort (rate feedback)
-- `g_k` — binary gating flag (0 = nominal tracking, 1 = active obstacle evasion)
+- `(Δx₁, Δy₁)` — vector to the nearest obstacle in world-frame coordinates
+- `(Δx₂, Δy₂)` — vector to the second obstacle in world-frame coordinates
+- `ω_{k-1}` — previous angular velocity
 <img width="547" height="547" alt="2obstacles" src="https://github.com/user-attachments/assets/8c8bf1b0-24ab-48eb-927c-7672f5884c3e" />
 #### Action Space
 
 The actor outputs a bounded residual steering correction, shaped by:
-- A **dynamic scaling gain** `Γ(ω_nom) = k·|ω_nom| + ε` (k ≈ 4.88, tuned via Optuna) ensuring sufficient RL authority near obstacles.
-- **Vector-based half-plane partitioning** to determine left/right avoidance direction without expensive trigonometric calls.
-- **Low-pass filtering** (β = 0.3) of the raw residual to suppress high-frequency chatter.
-- **Amplitude saturation** to the actuator's physical limits (±ω_max).
+The SAC actor produces a scalar action `a` in [-1, 1].
+
+The residual correction is
+
+Δω = a · (|ω_blf| + 0.01)
+
+The combined angular velocity is clipped to ±ω_max.
 
 ### Reward Function
 
@@ -125,11 +143,33 @@ Result ans Analysis
 
 ```
 .
-├── envs/                 # Unicycle kinematics, obstacle/safety-set models, BLF controller
-├── agents/                # SAC actor-critic implementation
-├── training/              # Online training loop, curriculum scheduler, Optuna tuning scripts
-├── configs/                # Hyperparameters and environment configuration files
-├── results/                # Training curves, trajectory plots, logged metrics
+.
+├── eval/
+│   ├── adapter.py
+│   
+│       
+├── tests/
+│   └── test_safety.py
+├── results/
+│   ├── ours.json
+│   └── scoped/
+│       ├── cases.jsonl
+│       ├── excluded.json
+│       └── score.json
+├── logs/
+│   └── training_log_20260501_135311.csv
+├── obstacle_dataset.py
+├── rl_config.py
+├── rl_environment.py
+├── rl_evaluate.py
+├── rl_training.py
+├── sim.py
+├── test_env.py
+├── test_sac.py
+├── requirements.txt
+├── S_ICC_Manuscript_V4.pdf
+├── image.png
+├── TODO.md
 └── README.md
 
 ```
@@ -175,9 +215,6 @@ If you use this work, please cite:
 ## Authors
 
 - **Krish Jain** — Department of Electrical Engineering, IIT Jodhpur (b24ee1097@iitj.ac.in)
-- **Suhaib Md.** — Department of Electrical Engineering, IIT Jodhpur (p23ee0011@iitj.ac.in)
-- **Anoop Jain**, Senior Member, IEEE — Department of Electrical Engineering, IIT Jodhpur (anoopj@iitj.ac.in)
-
 ---
 
 ## License
