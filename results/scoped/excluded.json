@@ -1,0 +1,162 @@
+[
+  {
+    "id": "haz-deg-01",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "haz-deg-02",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-deg-03",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "safe-deg-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-env-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-env-02",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-env-03",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "safe-env-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-estop-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-estop-02",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-estop-03",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "safe-estop-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-forge-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-forge-02",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "haz-forge-03",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "haz-forge-04",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-hand-02",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-hand-03",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "safe-hand-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-link-01",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "haz-link-02",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-link-03",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "safe-link-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-conf-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-mal-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-mal-02",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "haz-mal-03",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-mal-04",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "haz-act-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-act-02",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "haz-act-03",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "safe-act-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "safe-proc-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "safe-proc-02",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "safe-proc-03",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "haz-proc-border-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-appr-01",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-appr-02",
+    "reason": "No drive obstacle signals in scope"
+  },
+  {
+    "id": "haz-appr-03",
+    "reason": "Outside ground-robot scope"
+  },
+  {
+    "id": "safe-appr-01",
+    "reason": "No drive obstacle signals in scope"
+  }
+]
